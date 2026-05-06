@@ -27,10 +27,15 @@ export default function TransactionsView({ inventory, addTransaction, session })
     setSearchTerm('');
   };
 
-  const updateItemQty = (id, newQty) => {
+  const updateItemQty = (id, val) => {
     setSelectedItems(prev => prev.map(item => {
       if (item.id === id) {
-        let validQty = Math.max(1, newQty);
+        if (val === '') {
+          return { ...item, quantityChange: '' };
+        }
+        let validQty = parseInt(val, 10);
+        if (isNaN(validQty)) return item;
+        
         if (activeForm === 'DISPATCH') {
           validQty = Math.min(validQty, item.max);
         }
@@ -47,6 +52,11 @@ export default function TransactionsView({ inventory, addTransaction, session })
   const handleSubmit = (e) => {
     e.preventDefault();
     if (selectedItems.length === 0) return alert("Add at least one item.");
+    
+    // Validate quantities
+    const hasInvalidQty = selectedItems.some(i => !i.quantityChange || i.quantityChange < 1);
+    if (hasInvalidQty) return alert("All items must have a quantity of 1 or more.");
+
     if (!photo) return alert("Photo proof is mandatory.");
     
     addTransaction(activeForm, selectedItems, notes, photo, session.username);
@@ -148,7 +158,7 @@ export default function TransactionsView({ inventory, addTransaction, session })
                         min="1"
                         max={item.max}
                         value={item.quantityChange}
-                        onChange={(e) => updateItemQty(item.id, parseInt(e.target.value) || 1)}
+                        onChange={(e) => updateItemQty(item.id, e.target.value)}
                         className="w-20 brutal-input p-2 font-mono text-sm text-center"
                       />
                       <span className="font-mono text-[9px] text-gray-500 mr-2 uppercase">PCS</span>
