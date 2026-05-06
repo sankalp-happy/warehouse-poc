@@ -179,7 +179,6 @@ export default function TransactionsView({ inventory, addTransaction, session })
               <input 
                 type="file" 
                 accept="image/*" 
-                capture="environment"
                 onChange={e => setPhoto(e.target.files[0])}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                 required
@@ -187,7 +186,7 @@ export default function TransactionsView({ inventory, addTransaction, session })
               <div className={`p-6 border-2 border-dashed flex flex-col items-center justify-center gap-2 ${photo ? 'border-black bg-black text-white' : 'border-gray-300 bg-gray-50 text-gray-500'}`}>
                 <Camera size={24} />
                 <span className="font-mono text-xs uppercase tracking-widest">
-                  {photo ? photo.name : 'Tap to take photo'}
+                  {photo ? photo.name : 'Tap to take/upload photo'}
                 </span>
               </div>
             </div>
